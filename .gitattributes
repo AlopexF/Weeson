@@ -1,0 +1,3 @@
+* -text
+*.cs diff=csharp
+*.ico binary

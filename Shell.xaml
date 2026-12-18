@@ -1,0 +1,100 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="凤凰座A · 个人知识库" Width="1370" Height="860" MinWidth="1000" MinHeight="630" WindowStartupLocation="CenterScreen" WindowStyle="None" ResizeMode="CanResize" FontFamily="Segoe UI, Microsoft YaHei UI, Microsoft JhengHei UI" FontSize="14" Foreground="#202124" Background="#F3F4F6" TextOptions.TextFormattingMode="Display" UseLayoutRounding="True">
+<Window.Resources>
+ <Style TargetType="Button">
+  <Setter Property="Background" Value="Transparent"/><Setter Property="Foreground" Value="#34363A"/><Setter Property="BorderBrush" Value="Transparent"/><Setter Property="Padding" Value="12,7"/><Setter Property="Cursor" Value="Hand"/><Setter Property="FontSize" Value="13"/>
+  <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+   <Grid><Border x:Name="b" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="9" Padding="{TemplateBinding Padding}"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><Border x:Name="h" IsHitTestVisible="False" CornerRadius="9"/></Grid>
+   <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="h" Property="Background" Value="#10000000"/></Trigger><Trigger Property="IsPressed" Value="True"><Setter TargetName="h" Property="Background" Value="#18000000"/></Trigger><Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".52"/></Trigger><Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="b" Property="BorderBrush" Value="#9B8BDC"/></Trigger></ControlTemplate.Triggers>
+  </ControlTemplate></Setter.Value></Setter>
+ </Style>
+ <Style TargetType="TextBox"><Setter Property="Background" Value="Transparent"/><Setter Property="BorderThickness" Value="0"/><Setter Property="Padding" Value="0"/><Setter Property="VerticalContentAlignment" Value="Center"/><Setter Property="Foreground" Value="#202124"/><Setter Property="CaretBrush" Value="#8B79F5"/><Setter Property="SelectionBrush" Value="#9891EB"/><Setter Property="FocusVisualStyle" Value="{x:Null}"/></Style>
+ <Style x:Key="Action" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}"><Setter Property="Background" Value="#FFFFFF"/><Setter Property="BorderBrush" Value="#D6D9DF"/><Setter Property="Padding" Value="13,9"/><Setter Property="Margin" Value="4,4"/></Style>
+ <Style x:Key="Win" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}"><Setter Property="FontFamily" Value="Segoe MDL2 Assets"/><Setter Property="Padding" Value="10,8"/><Setter Property="FontSize" Value="11"/></Style>
+ <Style TargetType="ListBoxItem"><Setter Property="Margin" Value="0,2"/><Setter Property="Padding" Value="10,11"/><Setter Property="Cursor" Value="Hand"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ListBoxItem"><Border x:Name="Box" Background="Transparent" CornerRadius="9" Padding="{TemplateBinding Padding}"><ContentPresenter/></Border><ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Box" Property="Background" Value="#ECEBE6"/></Trigger><Trigger Property="IsSelected" Value="True"><Setter TargetName="Box" Property="Background" Value="#E0E3E8"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter></Style>
+</Window.Resources>
+<Border BorderBrush="#D6D9DF" BorderThickness="1">
+<Grid x:Name="MainGrid"><Grid.ColumnDefinitions><ColumnDefinition Width="250"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+<Grid Background="#E9EAED">
+ <Grid.RowDefinitions><RowDefinition Height="76"/><RowDefinition Height="52"/><RowDefinition Height="Auto"/><RowDefinition Height="48"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+ <StackPanel x:Name="Brand" Background="Transparent" Orientation="Horizontal">
+  <Viewbox Width="43" Height="43" Margin="24,0,12,0"><Canvas Width="48" Height="48"><Rectangle Width="48" Height="48" RadiusX="14" RadiusY="14" Fill="#FFFFFF" Stroke="#D8D9D3" StrokeThickness="1"/><Ellipse Width="37" Height="15" Canvas.Left="5.5" Canvas.Top="16.5" Stroke="#777A74" StrokeThickness="2.6" RenderTransformOrigin=".5,.5"><Ellipse.RenderTransform><RotateTransform Angle="-24"/></Ellipse.RenderTransform></Ellipse><Ellipse Width="25" Height="8" Canvas.Left="11.5" Canvas.Top="20" Stroke="#B3B5AE" StrokeThickness="1.2" RenderTransformOrigin=".5,.5"><Ellipse.RenderTransform><RotateTransform Angle="-24"/></Ellipse.RenderTransform></Ellipse><Ellipse Width="15" Height="15" Canvas.Left="16.5" Canvas.Top="16.5" Fill="#292B28"/><Ellipse Width="5" Height="5" Canvas.Left="21.5" Canvas.Top="21.5" Fill="#111310"/></Canvas></Viewbox>
+  <TextBlock Text="凤凰座A" FontWeight="SemiBold" FontSize="22" Foreground="#202124" VerticalAlignment="Center"/><TextBlock Text="个人知识库" FontSize="12" Foreground="#62666D" Margin="11,4,0,0" VerticalAlignment="Center"/>
+ </StackPanel>
+ <Button Grid.Row="1" Name="WorkspaceSwitch" Style="{StaticResource Action}" Margin="14,3,14,5" Padding="8,5" HorizontalContentAlignment="Stretch" ToolTip="切换素材库、云端问答或笔记阅读">
+  <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="30"/><ColumnDefinition/><ColumnDefinition Width="22"/></Grid.ColumnDefinitions><TextBlock Text="&#xE8B7;" FontFamily="Segoe MDL2 Assets" Foreground="#6650B8" FontSize="16" VerticalAlignment="Center"/><TextBlock Grid.Column="1" Name="WorkspaceName" Text="云端问答" FontWeight="SemiBold" VerticalAlignment="Center"/><TextBlock Grid.Column="2" Text="&#xE70D;" FontFamily="Segoe MDL2 Assets" Foreground="#62666D" FontSize="11" HorizontalAlignment="Right" VerticalAlignment="Center"/></Grid>
+ </Button>
+ <Border Grid.Row="2" Background="#FFFFFF" CornerRadius="10" Margin="18,3,18,3" Height="42">
+  <Grid Margin="13,0"><Grid.ColumnDefinitions><ColumnDefinition Width="25"/><ColumnDefinition/><ColumnDefinition Width="36"/></Grid.ColumnDefinitions>
+  <TextBlock FontFamily="Segoe MDL2 Assets" Foreground="#62666D" Text="&#xE721;" VerticalAlignment="Center"/>
+  <TextBlock Grid.Column="1" Name="SearchHint" Text="搜索笔记" Foreground="#777B82" IsHitTestVisible="False" VerticalAlignment="Center"/>
+  <TextBox Grid.Column="1" Name="Search" Foreground="#202124" MaxLength="120"/>
+  <TextBlock Grid.Column="2" Name="Keys" Text="Ctrl F" Foreground="#62666D" VerticalAlignment="Center" FontSize="11" HorizontalAlignment="Right"/>
+  <Button Grid.Column="2" Name="ClearSearch" Content="&#xE711;" FontFamily="Segoe MDL2 Assets" Padding="5" FontSize="11" Foreground="#202124" Visibility="Collapsed" ToolTip="清空"/>
+  </Grid>
+ </Border>
+ <Grid Grid.Row="3" Margin="24,5,24,0"><TextBlock x:Name="Count" Text="最近更新" VerticalAlignment="Center" Foreground="#62666D" FontSize="12"/><Button x:Name="Refresh" Content="&#xE72C;" FontFamily="Segoe MDL2 Assets" Foreground="#62666D" FontSize="14" ToolTip="重新读取笔记   F5" Padding="7" HorizontalAlignment="Right" VerticalAlignment="Center"/></Grid>
+ <ListBox Grid.Row="4" Name="Notes" Background="Transparent" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled" Margin="13,0,11,10" HorizontalContentAlignment="Stretch"/>
+ <Border Grid.Row="5" BorderThickness="0,1,0,0" BorderBrush="#D6D9DF" Padding="20,18">
+  <DockPanel><Button Name="Choose" DockPanel.Dock="Right" FontFamily="Segoe MDL2 Assets" Foreground="#62666D" Content="&#xE8B7;" Padding="10" ToolTip="切换本次使用的 Obsidian 仓库"/>
+  <StackPanel><TextBlock Text="本地仓库" Foreground="#34363A" FontSize="13"/><TextBlock Name="Root" TextTrimming="CharacterEllipsis" Foreground="#62666D" FontSize="12" Margin="0,4,0,0"/></StackPanel></DockPanel>
+ </Border>
+</Grid>
+<Grid Grid.Column="1">
+<Grid.Background><SolidColorBrush Color="#F3F4F6"/></Grid.Background>
+<Grid.RowDefinitions><RowDefinition Height="72"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+<Border BorderBrush="#D6D9DF" BorderThickness="0,0,0,1" Background="#F3F4F6" Name="Top">
+<Grid Margin="24,0,9,0">
+<StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Left"><TextBlock Name="WorkspaceHeader" Text="云端问答" FontSize="18" FontWeight="SemiBold" Foreground="#202124"/><Button Name="ArtTab" Visibility="Collapsed" Content="素材库"/><Button Name="AskTab" Visibility="Collapsed" Content="云端问答"/><Button Name="ReadTab" Visibility="Collapsed" Content="笔记阅读"/></StackPanel>
+<StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Right">
+<Button Name="NewChat" Content="＋  新对话" Margin="0,0,12,0" ToolTip="清空本次对话"/>
+<Button Name="Min" Style="{StaticResource Win}" Content="&#xE921;" ToolTip="最小化"/><Button Name="Max" Style="{StaticResource Win}" Content="&#xE922;" ToolTip="最大化 / 还原"/><Button Name="Close" Style="{StaticResource Win}" Content="&#xE8BB;" ToolTip="关闭"/>
+</StackPanel>
+</Grid></Border>
+<Grid Grid.Row="1" Name="Chat">
+ <StackPanel Name="Welcome" VerticalAlignment="Center" HorizontalAlignment="Center">
+ <Viewbox Width="236" Height="148" Margin="0,0,0,2"><Canvas Width="236" Height="148">
+  <Ellipse Width="230" Height="148" Canvas.Left="3"><Ellipse.Fill><RadialGradientBrush><GradientStop Color="#DDD8FF"/><GradientStop Color="#00ECEAFF" Offset="1"/></RadialGradientBrush></Ellipse.Fill></Ellipse>
+  <Ellipse Width="189" Height="55" Canvas.Left="24" Canvas.Top="48" Stroke="#CDC7F2" StrokeThickness="1" RenderTransformOrigin=".5,.5"><Ellipse.RenderTransform><RotateTransform Angle="-22"/></Ellipse.RenderTransform></Ellipse>
+  <Ellipse Canvas.Left="70" Canvas.Top="25" Width="96" Height="96"><Ellipse.Fill><RadialGradientBrush Center=".23,.14" GradientOrigin=".23,.14" RadiusX=".97" RadiusY=".97"><GradientStop Color="#E1DDFF"/><GradientStop Color="#A193FF" Offset=".42"/><GradientStop Color="#7661E4" Offset=".79"/><GradientStop Color="#4A429C" Offset="1"/></RadialGradientBrush></Ellipse.Fill></Ellipse>
+  <Path Data="M43,99 C17,144 237,52 191,49" Stroke="#F5EEFF" StrokeThickness="8" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+  <Path Data="M69,77 C-50,165 285,24 159,45" Stroke="#8D7BE9" StrokeThickness="2.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+  <Path Data="M176,6 Q177,20 191,21 Q177,22 176,36 Q175,22 161,21 Q175,20 176,6 Z M45,41 Q46,49 54,50 Q46,51 45,59 Q44,51 36,50 Q44,49 45,41 Z" Fill="#8573E6"/>
+  <Path Data="M178,93 Q179,102 188,103 Q179,104 178,113 Q177,104 168,103 Q177,102 178,93 Z" Fill="#F1A972"/>
+  <Ellipse Canvas.Left="36" Canvas.Top="80" Width="6" Height="6" Fill="#F8B78C"/><Ellipse Canvas.Left="193" Canvas.Top="77" Width="5" Height="5" Fill="#A59AE8"/>
+ </Canvas></Viewbox>
+ <TextBlock HorizontalAlignment="Center" FontSize="26" FontWeight="SemiBold" Text="想从笔记里了解什么？"/>
+ <TextBlock HorizontalAlignment="Center" Name="Intro" Margin="0,12,0,22" FontSize="14" Foreground="#62666D" Text="从左侧选一篇笔记，或直接向整个仓库提问"/>
+ <WrapPanel HorizontalAlignment="Center"><Button Name="Summary" Style="{StaticResource Action}" Content="概括重点"/><Button Name="Connect" Style="{StaticResource Action}" Content="寻找关联"/><Button Name="Quiz" Style="{StaticResource Action}" Content="生成复习题"/></WrapPanel>
+ </StackPanel>
+ <ScrollViewer Name="Stream" Visibility="Collapsed" VerticalScrollBarVisibility="Auto" Padding="32,22"><StackPanel Name="Messages" MaxWidth="900"/></ScrollViewer>
+</Grid>
+<Grid Name="Reader" Grid.Row="1" Grid.RowSpan="2" Visibility="Collapsed" Margin="32,25,32,24">
+ <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+ <TextBlock Name="Heading" FontSize="23" FontWeight="SemiBold" TextWrapping="Wrap" MaxHeight="72" TextTrimming="CharacterEllipsis"/>
+ <TextBlock Grid.Row="1" Name="Meta" Margin="0,9,0,15" Foreground="#62666D" FontSize="12" TextTrimming="CharacterEllipsis"/>
+ <TextBox Grid.Row="2" Name="Body" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" VerticalContentAlignment="Top" FontSize="15" TextBlock.LineHeight="26" Padding="0,4,12,12"/>
+ <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
+ <Button Name="Open" Content="在 Obsidian 打开  ↗" Style="{StaticResource Action}"/>
+ <Button Name="OnNote" Content="就这篇提问" Foreground="White" Background="#6650B8" Padding="16,9" Margin="6,4,0,4"/></StackPanel>
+</Grid>
+<StackPanel Name="Compose" Grid.Row="2" Margin="30,8,30,19" MaxWidth="900">
+ <TextBlock Name="Status" Foreground="#6650B8" Margin="3,0,3,8" FontSize="12" TextTrimming="CharacterEllipsis"/>
+ <Border Background="#FFFFFF" CornerRadius="17" BorderThickness="1.2" BorderBrush="#D6D9DF" Padding="16,14,12,12">
+ <Border.Effect><DropShadowEffect ShadowDepth="4" BlurRadius="18" Opacity=".065" Color="#45369A"/></Border.Effect>
+ <StackPanel>
+  <Grid><TextBlock x:Name="Hint" Text="输入问题，例如「这几篇笔记有哪些共同观点？」" IsHitTestVisible="False" TextWrapping="Wrap" Foreground="#777B82" Margin="3,2,0,0" FontSize="15"/>
+  <TextBox Name="Question" AcceptsReturn="True" TextWrapping="Wrap" VerticalContentAlignment="Top" MinHeight="55" MaxHeight="106" FontSize="15" MaxLength="3000" VerticalScrollBarVisibility="Auto"/></Grid>
+  <Grid Margin="0,8,0,0"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+  <Button Name="Scope" Background="#E5E7EB" Foreground="#5D4BB3" Padding="11,7" HorizontalAlignment="Left" ToolTip="切换全库与单篇检索"><TextBlock x:Name="ScopeText" TextTrimming="CharacterEllipsis" Text="全库检索  ▾"/></Button>
+  <StackPanel Grid.Column="1" Orientation="Horizontal">
+   <Button Name="Preview" Content="预览片段" Margin="2,0" Padding="8,6" ToolTip="查看将附在问题中的笔记原文"/>
+   <Button Name="Copy" Content="复制提问" Padding="8,6" Margin="0,0,7,0" ToolTip="将预览内容复制到剪贴板，可以粘贴到 ChatGPT"/>
+  </StackPanel>
+  <Button Grid.Column="2" Name="Send" Content="发送  ↑" Background="#6650B8" Foreground="White" Padding="18,9" FontWeight="SemiBold" ToolTip="Ctrl + Enter 发送"/>
+  </Grid>
+ </StackPanel></Border>
+ <TextBlock HorizontalAlignment="Center" FontSize="12" Margin="0,12,0,0" Foreground="#62666D" Text="发送后，问题、相关片段和近期对话会交给 OpenAI 处理。"/>
+</StackPanel>
+</Grid>
+</Grid></Border>
+</Window>
